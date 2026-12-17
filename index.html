@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>خارطة حياتي – خريطة ذهنية</title>
-<meta name="claude:search" content="خريطة ذهنية عربية تفاعلية للخارطة الحياتية. في المركز الغاية الكبرى وحولها مجالات الحياة، ولكل مجال فروع: ماذا، لماذا، الموقع الحالي، كيف، والمعيقات. يمكن تحريك الخريطة وتكبيرها بسلاسة، وإضافة العقد وتقسيمها وتعديلها، ووضع علامة إنجاز على الخطوات العملية. بتصميم داكن بألوان زرقاء، وتُحفظ في المتصفح.">
+<meta name="claude:search" content="خريطة ذهنية عربية تفاعلية للخارطة الحياتية. في المركز الغاية الكبرى وحولها مجالات الحياة، ولكل مجال فروع: ماذا، لماذا، الموقع الحالي، كيف، والمعيقات. يمكن تحريك الخريطة وتكبيرها بسلاسة، وإضافة العقد وتقسيمها وتعديلها، ووضع علامة إنجاز على الخطوات العملية. بتصميم داكن بألوان زرقاء، وتُحفظ في المتصفح. لها أيقونة وتُثبَّت كتطبيق.">
 <meta name="theme-color" content="#0C1424">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خارطة حياتي">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0C1424;--card:#142038;--ink:#E6EDF9;--mut:#93A4C4;--line:#2E416B;--g:#7FA8FF;--gold:#FFD166;--hi:#1B2A47;--on:#0B1426;--b0:#6EA0FF;--b1:#3CC8C8;--b2:#F2B35A;--b3:#A78BFA;--b4:#F2758F;--b5:#5BCB8A;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -53,6 +56,34 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 <div class="zm"><button id="zi" aria-label="تكبير">＋</button><button id="zo" aria-label="تصغير">−</button><button id="zf" aria-label="ملاءمة الشاشة">⤢</button><button id="xc" aria-label="طي الكل" title="طي الكل">⊟</button><button id="xe" aria-label="فتح الكل" title="فتح الكل">⊞</button></div></div>
 <footer id="dock"><div id="acts"></div></footer>
 <script>
+/* أيقونة التطبيق + ملف التثبيت (manifest) */
+(function(){try{
+  const icon=s=>{
+    const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
+    x.fillStyle='#0C1424';x.fillRect(0,0,s,s);
+    const cx=s/2,cy=s/2,R=s*.27,cols=['#6EA0FF','#3CC8C8','#F2B35A','#A78BFA','#F2758F','#5BCB8A'];
+    x.lineCap='round';x.lineWidth=s*.03;
+    cols.forEach((col,i)=>{
+      const a=-Math.PI/2+i*Math.PI/3,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a);
+      x.strokeStyle=col;x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();
+      x.fillStyle=col;x.beginPath();x.arc(px,py,s*.065,0,7);x.fill();
+    });
+    x.fillStyle='#7FA8FF';x.beginPath();x.arc(cx,cy,s*.11,0,7);x.fill();
+    x.fillStyle='#FFD166';x.beginPath();x.arc(cx,cy,s*.045,0,7);x.fill();
+    return c.toDataURL('image/png');
+  };
+  const i192=icon(192),i512=icon(512),h=document.head;
+  const lk=(rel,href,extra)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(extra)Object.assign(l,extra);h.append(l)};
+  lk('icon',i192,{type:'image/png'});
+  lk('apple-touch-icon',i192);
+  const m={name:'خارطة حياتي',short_name:'خارطة حياتي',lang:'ar',dir:'rtl',display:'standalone',
+    start_url:location.href.split('#')[0],scope:location.href.split('#')[0].replace(/[^/]*$/,''),
+    background_color:'#0C1424',theme_color:'#0C1424',
+    icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},
+           {src:i192,sizes:'192x192',type:'image/png',purpose:'maskable'},{src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  lk('manifest',URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})));
+}catch(e){}})();
+
 const KEY='lifemap:mind2',WD=[170,120,200,230],GX=36,GY=10,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const mk=(t,k=[])=>({id:uid(),t,d:false,s:false,o:true,k});
